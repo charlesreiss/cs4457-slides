@@ -1,7 +1,7 @@
 
 ### NAT idea 
 
-![](/fire/texfig/nat-nat-idea.figure.svg)
+![](/fire/texfig/nat-nat-idea.figure.svg){fig-alt="a router with IP addresses 203.0.113.43 and 192.168.1.1 connects an external and internal network (192.168.1.*). A packet on the external network comes in from 1.2.3.4:443 to 203.0.113.43:54923. It is rewritten by the router to be 1.2.3.4:443 to 192.168.1.4:39129 for the inernal network."}
 
 
 ### network address translation (NAT) (1)  {.smaller}
@@ -13,11 +13,14 @@
 * add ‘internal IP+port’ to connection tracking state
 * use that info to rewrite packets
  <code></code> <table>
-<tr><td>proto</td><td>remote IP + port</td><td>public IP  + port</td><td>internal IP + port</td></tr>
+ <thead>
+<tr><th>proto</th><th>remote IP + port</th><th>public IP  + port</th><th>internal IP + port</th></tr>
+</thead>
+<tbody>
 <tr><td>TCP</td><td>128.143.67.8:443</td><td>198.51.100.17:43232</td><td>192.168.1.54:59549</td></tr>
 <tr><td>TCP</td><td>128.143.67.8:443</td><td>198.51.100.17:59948</td><td>192.168.1.13:59549</td></tr>
 <tr><td>UDP</td><td>216.239.32.10:53</td><td>198.51.100.17:39554</td><td>192.168.1.2:31923</td></tr>
-<tr><td></td></tr>
+</tbody>
 </table>
 
 
@@ -64,10 +67,13 @@
 
 * recall: UDP supports receiving from multiple places with on socket
 * so maybe our table entry should be:
- <table>
-<tr><td>proto</td><td>remote IP + port</td><td>public IP  + port</td><td>internal IP + port</td></tr>
+<table>
+<thead>
+<tr><th>proto</th><th>remote IP + port</th><th>public IP  + port</th><th>internal IP + port</th></tr>
+</thead>
+<tbody>
 <tr><td>UDP</td><td><em>(any)</em></td><td>198.51.100.17:39554</td><td>192.168.1.2:31923</td></tr>
-<tr><td></td></tr>
+</tbody>
 </table>
  
 
@@ -77,7 +83,7 @@
 
 * most common NAT implementation, but limits number of hosts that can be supported 
 <hr class="vspace" />
-* (can also achieve this effect by choose public IP+port consistently) 
+* (can also achieve this effect by choosing public IP+port consistently) 
 
    * example: hash of private IP + port
 
@@ -221,7 +227,7 @@
 * both connect to other IP address + port
 
 
-### complications (1)  {.smaller}
+### complications (1) 
 
 
 * potential issue: firewall rule might block unsolicited packets 
@@ -236,7 +242,7 @@
 
 
 
-### complications (2)  {.smaller}
+### complications (2)
 
 
 * potential issue: ‘‘clever’’ NATs corrupt addresses 
@@ -287,7 +293,7 @@
 ### exercise: nested NATs  {.smaller}
 
 
-* how do these solutions deal with nested network address translation? 
+* how should these solutions deal with nested network address translation? 
 
    * when, if ever, will these solutions break
  

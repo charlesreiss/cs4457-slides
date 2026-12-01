@@ -359,6 +359,9 @@ tt.box {
    border: 2px solid black;
 }
 
+.reveal .slide table.inlinepacket { display: inline; }
+.reveal .slide table.inlinepacket td { border: 2px solid black; }
+
 @media print {
     .slide-chalkboard-buttons {
         display: none ! important
